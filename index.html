@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能五子棋 - 喜人奇妙夜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 技能五子棋 🎮</h1>
+            <p class="subtitle">灵感来自《喜人奇妙夜2》</p>
+            <p class="slogan">外练筋骨皮，内练五子棋</p>
+        </header>
+
+        <div class="game-status">
+            <div class="mode-selector">
+                <button id="pvpMode" class="btn-mode active">👥 双人模式</button>
+                <button id="pvcMode" class="btn-mode">🤖 单人模式</button>
+            </div>
+            <div id="currentPlayer" class="current-turn">当前回合：⚫ 技能五</div>
+            <div id="gameMessage" class="game-message"></div>
+            <button id="resetBtn" class="btn-reset">重新开始</button>
+            <button id="rulesBtn" class="btn-rules">游戏规则</button>
+        </div>
+
+        <div class="game-main">
+            <div class="player-side left-side">
+                <div class="player-info black-player">
+                    <h2>⚫ 技能五</h2>
+                    <div id="blackSkills" class="skill-cards"></div>
+                </div>
+                <div class="shichahai-zone left-zone">
+                    <h3>石刹海</h3>
+                    <div id="leftShichahai" class="shichahai-pieces"></div>
+                </div>
+            </div>
+
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="800" height="800"></canvas>
+                <div id="explosionAlert" class="explosion-alert">要爆啦！💥</div>
+                <div id="frozenEffect" class="frozen-effect">❄️ 速冻中 ❄️</div>
+                <div id="boardCrack" class="board-crack"></div>
+            </div>
+
+            <div class="player-side right-side">
+                <div class="player-info white-player">
+                    <h2>⚪ 子棋</h2>
+                    <div id="whiteSkills" class="skill-cards"></div>
+                </div>
+                <div class="shichahai-zone right-zone">
+                    <h3>石刹海</h3>
+                    <div id="rightShichahai" class="shichahai-pieces"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h3>游戏记录</h3>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <!-- 游戏规则模态框 -->
+    <div id="rulesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>游戏规则</h2>
+            <div class="rules-content">
+                <h3>基础规则</h3>
+                <ul>
+                    <li>15×15 棋盘，黑白双方轮流落子</li>
+                    <li>先连成五子者获胜（横、竖、斜均可）</li>
+                    <li>每位玩家开局获得随机技能卡</li>
+                </ul>
+                
+                <h3>技能卡说明</h3>
+                <div class="skill-description">
+                    <div class="skill-item">
+                        <strong>🌪️ 飞沙走石</strong>
+                        <p>移除对方一颗棋子，扔进石刹海（可用3次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>🧘 静如止水</strong>
+                        <p>速冻对方，对方跳过一轮，己方连出两轮（可用1次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>💪 力拔山兮</strong>
+                        <p>摔坏棋盘直接获胜！需要至少一条3连或4连（可用1次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>🔄 两极反转</strong>
+                        <p>黑白棋子全部互换（可用1次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>⚡ 雷霆万钧</strong>
+                        <p>在棋盘上随机位置落下3颗己方棋子（可用1次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>🌀 乾坤挪移</strong>
+                        <p>移动己方一颗棋子到任意空位（可用1次）</p>
+                    </div>
+                    <div class="skill-item">
+                        <strong>🛡️ 金钟罩铁布衫</strong>
+                        <p>保护己方3颗棋子，持续3回合（可用1次）</p>
+                    </div>
+                </div>
+
+                <h3>如何使用技能</h3>
+                <ul>
+                    <li>点击自己的技能卡激活技能</li>
+                    <li>根据技能提示进行操作</li>
+                    <li>技能使用后立即消失（除飞沙走石可用3次）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
